@@ -7,10 +7,10 @@ provider "aws" {
 resource "aws_dynamodb_table" "my_table" {
   name           = "LockTable"
   billing_mode   = "PAY_PER_REQUEST"  # On-demand pricing
-  hash_key       = "LockId"
+  hash_key       = "LockID"
 
   attribute {
-    name = "LockId"
+    name = "LockID"
     type = "S"  # S = String, N = Number, B = Binary
   }
 

@@ -1,0 +1,41 @@
+image:
+  name: hashicorp/terraform:1.6.0
+  entrypoint: [""]
+  
+
+before_script:
+  - terraform --version
+  - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+  - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+  - export AWS_DEFAULT_REGION=$TF_STATE_REGION
+  - terraform init
+
+stages:
+  - validate
+  - plan
+  - apply
+
+validate:
+  stage: validate
+  script:
+    - terraform validate
+  when: manual
+
+plan:
+  stage: plan
+  script:
+    - terraform plan -out=tfplan
+  artifacts:
+    paths:
+      - tfplan
+  dependencies:
+    - validate    
+  when: manual
+
+apply:
+  stage: apply
+  script:
+    - terraform apply -input=false "tfplan"
+  when: manual
+  dependencies:
+    - plan
